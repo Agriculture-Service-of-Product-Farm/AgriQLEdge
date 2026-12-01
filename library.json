@@ -1,0 +1,24 @@
+{
+  "name": "AgriQLEdge",
+  "version": "3.10.1",
+  "description": "Power-cut-safe sensor reading log on raw flash, readable by the AgriQL server. No heap, about 14 KB of flash and 664 bytes of RAM.",
+  "keywords": ["agriculture", "sensor", "datalogger", "flash", "nor", "log", "iot", "agriql"],
+  "homepage": "https://agriculture-service-of-product-farm.github.io/AgriQL/embedded/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Agriculture-Service-of-Product-Farm/AgriQLEdge.git"
+  },
+  "authors": [
+    { "name": "Sbruice Singh", "maintainer": true }
+  ],
+  "license": "Apache-2.0",
+  "frameworks": ["arduino"],
+  "platforms": ["atmelsam", "raspberrypi", "nordicnrf52", "ststm32", "espressif32", "renesas-ra"],
+  "headers": ["AgriQLEdge.h"],
+  "export": {
+    "exclude": [".github", "tools"]
+  },
+  "build": {
+    "extraScript": "platformio_select_core.py"
+  }
+}
