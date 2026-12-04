@@ -1,15 +1,17 @@
 // AgriQLEdge for Arduino: a thin C++ wrapper over agriql_edge.h (the precompiled Rust core).
 // The precompiled libagriql_edge.a for your board's core is in src/<mcu>/ (filled by
-// tools/build_boards.sh mcu). AVR boards (UNO R3, Mega, Nano classic) are not supported: 2-8 KiB
-// of RAM is too little for a frame buffer plus a flash driver, and they have no
-// self-programmable data flash.
+// tools/build_boards.sh mcu / avr). On AVR the core is about 34 KB of code and 900 bytes of RAM,
+// so it ships for the Mega 2560/1280 and the Nano Every / UNO WiFi Rev2 (ATmega4809); log to an
+// SPI NOR flash chip (W25Qxx) there. The UNO R3 and Nano classic (ATmega328P, 32 KB flash in all)
+// cannot hold it: use them as sensor nodes that send readings to a supported board.
 #pragma once
 #include <stdint.h>
 
 // Fail at compile time, with a clear message, on boards that have no precompiled core
 // (instead of an "undefined reference to agriql_edge_mount" at link time).
-#if defined(ARDUINO_ARCH_AVR) || defined(__AVR__)
-#error "AgriQLEdge does not support AVR boards (UNO R3, Mega, Nano classic): 2-8 KiB of RAM and no self-programmable data flash. Use a 32-bit board: UNO R4, Nano 33 BLE/IoT, MKR, Zero, Pico/Pico 2, ESP32-C3/C6/H2, STM32."
+#if (defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_ARCH_MEGAAVR) || defined(__AVR__)) && \
+    !(defined(__AVR_ATmega2560__) || defined(__AVR_ATmega1280__) || defined(__AVR_ATmega4809__))
+#error "AgriQLEdge needs about 34 KB of flash and 1 KB of RAM on AVR: it supports the Mega 2560, Mega 1280, Nano Every and UNO WiFi Rev2. The UNO R3, Nano classic, Leonardo and Pro Mini (32 KB flash, 2-2.5 KB RAM) cannot hold it: use one of those boards, or a 32-bit board (UNO R4, Nano 33 IoT/BLE, MKR, Pico, ESP32-C3/C6, STM32)."
 #endif
 #if defined(ARDUINO_ARCH_ESP32) && defined(__XTENSA__)
 #error "AgriQLEdge is not precompiled for the Xtensa ESP32, ESP32-S2 and ESP32-S3 yet (they need Espressif's Rust toolchain). Use a RISC-V ESP32: ESP32-C3, C5, C6, H2 or P4."

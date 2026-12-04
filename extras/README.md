@@ -13,6 +13,7 @@ are plain C. Link the core for your CPU and float ABI:
 | ESP32-C3, ESP32-C2 | `src/esp32c3`, `src/esp32c2` |
 | ESP32-C5, C6, C61, H2, RP2350 RISC-V | `src/esp32c5`, `src/esp32c6`, `src/esp32c61`, `src/esp32h2`, `src/rv32imac` |
 | ESP32-P4 (single-float ABI, ilp32f) | `src/esp32p4` |
+| AVR ATmega2560 / ATmega1280 (Arduino Mega), ATmega4809 (Nano Every); link with avr-gcc | `src/atmega2560`, `src/atmega1280`, `src/atmega4809` |
 
 The Cortex-M4/M7/M33 cores in those folders pass no floats across the API and are marked
 float-ABI compatible, so they link with soft, softfp and hard float firmware. The

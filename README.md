@@ -47,12 +47,14 @@ The library ships a precompiled core for each CPU family; the Arduino builder pi
 | Cortex-M33 | Raspberry Pi Pico 2 (RP2350, Arm) | `rp2040:rp2040` |
 | RISC-V | ESP32-C3, ESP32-C5, ESP32-C6, ESP32-H2, ESP32-P4, Pico 2 in RISC-V mode | `esp32:esp32`, `rp2040:rp2040` |
 | Cortex-M3 / M7 | Arduino Due, Portenta H7, GIGA R1, Teensy 4 | precompiled and linked into a test firmware, not compiled with their Arduino cores |
+| AVR (from 3.10.2) | Arduino Mega 2560, Mega 1280, Nano Every, UNO WiFi Rev2 | precompiled; the log needs an external SPI NOR chip (see `examples/AvrSpiFlash`) |
 
 The Cortex-M4/M7/M33 cores pass no floats across the API, so the same core links with soft,
 softfp and hard-float firmware.
 
-Not supported: **AVR** (UNO R3, Mega, Nano classic: too little RAM and no self-programmable data
-flash; the build stops with a clear message), and **Xtensa** ESP32, ESP32-S2 and ESP32-S3 (not
+Not supported: **small AVR** (UNO R3, Nano classic, Pro Mini: the core needs about 36 KB of
+flash and the ATmega328P has 32 KB; the build stops with a clear message, and a UNO R3 can still
+read sensors and pass them over serial to a supported board), and **Xtensa** ESP32, ESP32-S2 and ESP32-S3 (not
 precompiled yet; the build stops with a message that says so. Use an ESP32-C3, C5, C6, H2 or P4).
 
 ## Use
@@ -60,7 +62,7 @@ precompiled yet; the build stops with a message that says so. Use an ESP32-C3, C
 ```cpp
 #include <AgriQLEdge.h>
 
-AgriQLRamFlash<1024, 8> ram;   // 8 KiB of RAM: try it on any board; swap for real flash
+AgriQLRamFlash<1024, 8> ram;   // 8 KiB of RAM: try it on any 32-bit board; swap for real flash
 AgriQLEdge logbook;
 
 void setup() {
@@ -78,9 +80,10 @@ A board needs three flash functions: `read`, `program` and `erase`. The examples
 
 | Example | Storage |
 |---|---|
-| `RamFlashDemo` | RAM with NOR rules (any board, lost at reset) |
+| `RamFlashDemo` | RAM with NOR rules (any 32-bit board, lost at reset; too big for AVR RAM) |
 | `Esp32Partition` | an ESP32 data partition named `agriql` |
 | `Stm32InternalFlash` | STM32L4 internal flash (STM32duino) |
+| `AvrSpiFlash` | a W25Qxx SPI NOR chip on an Arduino Mega or Nano Every |
 
 Call `flush()` before deep sleep: after it returns `AGRIQL_OK` every reading is on flash.
 

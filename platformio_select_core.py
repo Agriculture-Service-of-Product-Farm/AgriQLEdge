@@ -29,7 +29,9 @@ march = flag_value(flags, "-march=")
 
 candidates = []
 is_riscv = march.startswith("rv32") or "riscv" in str(env.get("CC", "")).lower()
-if mcu in ("esp32", "esp32s2", "esp32s3"):
+if mcu in ("atmega2560", "atmega1280", "atmega4809"):
+    candidates = [mcu]  # AVR: one folder per chip (build.mcu)
+elif mcu in ("esp32", "esp32s2", "esp32s3"):
     candidates = []  # Xtensa: not precompiled yet
 elif mcu.startswith("esp32"):
     # RISC-V ESP32s: one folder per chip (C2/C3: rv32imc; C5/C6/C61/H2: rv32imac;

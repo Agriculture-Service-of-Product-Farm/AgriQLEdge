@@ -24,6 +24,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - name: Arduino Mega 2560 (AVR, avr-gcc)
+            fqbn: arduino:avr:mega
+            platforms: |
+              - name: arduino:avr
+            # RamFlashDemo keeps an 8 KiB log in RAM; AVR boards have 6-8 KB in all.
+            sketches: examples/AvrSpiFlash
+          - name: Arduino Nano Every (ATmega4809, avr-gcc)
+            fqbn: arduino:megaavr:nona4809
+            platforms: |
+              - name: arduino:megaavr
+            # RamFlashDemo keeps an 8 KiB log in RAM; AVR boards have 6-8 KB in all.
+            sketches: examples/AvrSpiFlash
           - name: SAMD21 Cortex-M0+ (MKR WiFi 1010)
             fqbn: arduino:samd:mkrwifi1010
             platforms: |
