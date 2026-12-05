@@ -13,9 +13,8 @@
     !(defined(__AVR_ATmega2560__) || defined(__AVR_ATmega1280__) || defined(__AVR_ATmega4809__))
 #error "AgriQLEdge needs about 34 KB of flash and 1 KB of RAM on AVR: it supports the Mega 2560, Mega 1280, Nano Every and UNO WiFi Rev2. The UNO R3, Nano classic, Leonardo and Pro Mini (32 KB flash, 2-2.5 KB RAM) cannot hold it: use one of those boards, or a 32-bit board (UNO R4, Nano 33 IoT/BLE, MKR, Pico, ESP32-C3/C6, STM32)."
 #endif
-#if defined(ARDUINO_ARCH_ESP32) && defined(__XTENSA__)
-#error "AgriQLEdge is not precompiled for the Xtensa ESP32, ESP32-S2 and ESP32-S3 yet (they need Espressif's Rust toolchain). Use a RISC-V ESP32: ESP32-C3, C5, C6, H2 or P4."
-#endif
+// Xtensa ESP32, ESP32-S2 and ESP32-S3 are precompiled from 3.10.3 (src/esp32, src/esp32s2,
+// src/esp32s3), built with Espressif's Rust toolchain.
 
 #include "agriql_edge.h"
 

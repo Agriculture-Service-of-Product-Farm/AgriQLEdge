@@ -10,6 +10,7 @@ are plain C. Link the core for your CPU and float ABI:
 | Cortex-M4/M4F, any float ABI | `src/cortex-m4` |
 | Cortex-M7, any float ABI | `src/cortex-m7` |
 | Cortex-M33, any float ABI (RP2350 Arm, STM32U5, nRF5340) | `src/cortex-m33` |
+| ESP32, ESP32-S2, ESP32-S3 (Xtensa) | `src/esp32`, `src/esp32s2`, `src/esp32s3` |
 | ESP32-C3, ESP32-C2 | `src/esp32c3`, `src/esp32c2` |
 | ESP32-C5, C6, C61, H2, RP2350 RISC-V | `src/esp32c5`, `src/esp32c6`, `src/esp32c61`, `src/esp32h2`, `src/rv32imac` |
 | ESP32-P4 (single-float ABI, ilp32f) | `src/esp32p4` |

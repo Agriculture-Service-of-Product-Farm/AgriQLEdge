@@ -45,6 +45,7 @@ The library ships a precompiled core for each CPU family; the Arduino builder pi
 | Cortex-M0+ | Arduino Zero, MKR family, Nano 33 IoT, Nano RP2040 Connect, Raspberry Pi Pico (RP2040) | `arduino:samd`, `arduino:mbed_nano`, `rp2040:rp2040` |
 | Cortex-M4F | UNO R4 Minima / WiFi, Nano 33 BLE, STM32F4/L4/G4 | `arduino:renesas_uno`, `arduino:mbed_nano` |
 | Cortex-M33 | Raspberry Pi Pico 2 (RP2350, Arm) | `rp2040:rp2040` |
+| Xtensa (from 3.10.3) | ESP32 (DevKitC, WROOM, WROVER), ESP32-S2, ESP32-S3 (Arduino Nano ESP32, XIAO S3) | `esp32:esp32` |
 | RISC-V | ESP32-C3, ESP32-C5, ESP32-C6, ESP32-H2, ESP32-P4, Pico 2 in RISC-V mode | `esp32:esp32`, `rp2040:rp2040` |
 | Cortex-M3 / M7 | Arduino Due, Portenta H7, GIGA R1, Teensy 4 | precompiled and linked into a test firmware, not compiled with their Arduino cores |
 | AVR (from 3.10.2) | Arduino Mega 2560, Mega 1280, Nano Every, UNO WiFi Rev2 | precompiled; the log needs an external SPI NOR chip (see `examples/AvrSpiFlash`) |
@@ -54,8 +55,7 @@ softfp and hard-float firmware.
 
 Not supported: **small AVR** (UNO R3, Nano classic, Pro Mini: the core needs about 36 KB of
 flash and the ATmega328P has 32 KB; the build stops with a clear message, and a UNO R3 can still
-read sensors and pass them over serial to a supported board), and **Xtensa** ESP32, ESP32-S2 and ESP32-S3 (not
-precompiled yet; the build stops with a message that says so. Use an ESP32-C3, C5, C6, H2 or P4).
+read sensors and pass them over serial to a supported board).
 
 ## Use
 
